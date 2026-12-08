@@ -134,6 +134,12 @@ body {
 
 
 
+.card6 {
+    background-image: url(images/colorGrader/cover.png);
+    background-size: cover;
+    background-position: center;
+}
+
 /* ── DESCRIPTIONS ── */
 .description {
     display: flex;

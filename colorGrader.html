@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Color Grader: a color grading tool for travel and mountain footage.">
+    <title>Color Grader — Ziv Cohen</title>
+    <link rel="stylesheet" href="nav.css?v=1.1">
+    <link rel="stylesheet" href="showcase_style.css?v=1.1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bungee&family=Markazi+Text:wght@400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-HTKnkqI3c8S57uNZl0Fnw.js"></script>
+    <script>
+        window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
+        plausible.init = plausible.init || function (i) { plausible.o = i || {}; };
+        plausible.init();
+    </script>
+</head>
+
+<body>
+    <nav class="site-nav">
+        <a href="/" class="nav-brand">Ziv Cohen</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects" class="active">Projects</a></li>
+            <li><a href="/resume">Resume</a></li>
+            <li><a href="/thoughts">My Thoughts</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <header class="page-header">
+            <a href="/projects" class="back-link">← BACK TO PROJECTS</a>
+            <h1 class="page-title">Color Grader</h1>
+            <p class="page-subtitle">A color grading tool for travel and mountain footage, built for my Fujifilm X-T2 and DaVinci Resolve.</p>
+        </header>
+
+        <div class="media-hero">
+            <img src="images/colorGrader/cover.png" alt="Mountain illustration shown before and after grading" style="width:100%;display:block">
+        </div>
+
+        <section class="project-content">
+            <h2>Project Overview</h2>
+            <p>
+                I'm starting a YouTube channel, so I wanted film-style looks I could drop
+                straight into my edit. Color Grader previews a look on a photo or video frame, then exports it as a
+                3D LUT for video or as a graded JPEG.
+            </p>
+
+            <h2>How It Works</h2>
+            <p>
+                A JavaScript color engine converts camera log footage to Rec.709, then applies contrast,
+                highlight roll-off, split toning and hue adjustments. The same engine drives the preview and the
+                exported LUT, so they match. A Node script installs the looks into DaVinci Resolve and can blend in
+                the film print LUTs that ship with it.
+            </p>
+
+            <h2>Try It</h2>
+            <p>
+                <a href="/color-grader/">Open the grading tool</a> (film print blending is only in the local version)
+                or <a href="https://github.com/ziverz/color-grader">view the code on GitHub</a>.
+            </p>
+        </section>
+    </div>
+</body>
+
+</html>
