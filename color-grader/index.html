@@ -13,10 +13,20 @@
   input[type=range], select { width:100%; }
   button { width:100%; margin-top:8px; padding:9px; border:0; border-radius:6px; background:#c8763a; color:#fff; font-weight:600; cursor:pointer; }
   button.alt { background:#333; }
-  canvas { max-width:100%; max-height:80vh; }
+  canvas { max-width:100%; max-height:62vh; }
   #split { width:min(960px,100%); }
   [hidden] { display:none !important; }
   p { color:#888; font-size:12px; }
+  #tools, #areaPanel { width:min(960px,100%); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-bottom:6px; font-size:12px; }
+  .row button { width:auto; margin:0; padding:7px 12px; background:#333; }
+  .row button.on { background:#c8763a; }
+  .row input[type=range] { width:140px; }
+  .row select { width:auto; }
+  .row label { display:inline; margin:0; }
+  #areaSliders { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px,1fr)); gap:0 14px; margin-bottom:8px; }
+  canvas { flex-shrink:0; }
+  main { overflow:auto; justify-content:safe center; }
   @media (max-width:700px) { body { flex-direction:column-reverse; height:auto; } aside { width:100%; } }
 </style>
 </head>
@@ -38,10 +48,32 @@
   <button id="openBtn" class="alt" style="width:auto">Open a photo or video from your trip</button>
   <input type="file" id="file" accept="image/*,video/*" hidden>
   <p id="msg">Showing a test picture. Drag the bar below to compare before (left) and after (right).</p>
+  <div id="tools">
+    <div class="row">
+      <strong>Edit one part:</strong>
+      <button data-tool="brush">Brush</button>
+      <button data-tool="magic">Magic select</button>
+      <button data-tool="gradient">Gradient</button>
+      <span id="brushRow" hidden><label>Size</label> <input type="range" id="brushSize" min="2" max="40" value="10"></span>
+      <span id="magicRow" hidden><label>Reach</label> <input type="range" id="tolerance" min="5" max="80" value="25"></span>
+    </div>
+    <p class="row" id="hint">Pick a tool to edit just one part of your photo.</p>
+  </div>
+  <div id="areaPanel" hidden>
+    <div class="row">
+      <select id="areaList"></select>
+      <button id="newArea">+ New area</button>
+      <button id="deleteArea">Delete area</button>
+      <label><input type="checkbox" id="erase"> Erase</label>
+      <label><input type="checkbox" id="showMask" checked> Show selection</label>
+    </div>
+    <div id="areaSliders"></div>
+  </div>
   <canvas id="view"></canvas>
   <input type="range" id="split" min="0" max="1" step="0.001" value="0.5">
 </main>
 <script src="engine.js"></script>
+<script src="areas.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const view = $('view'), ctx = view.getContext('2d', { willReadFrequently: true });
@@ -75,7 +107,7 @@ function update() {
 }
 
 function render() {
-  graded = applyGrade(source);
+  graded = applyGrade(Areas.apply(source));
   finish(graded);
 }
 
@@ -156,7 +188,8 @@ function draw() {
   const x = Math.round(+$('split').value * view.width);
   ctx.putImageData(source, 0, 0);
   ctx.putImageData(graded, 0, 0, x, 0, view.width - x, view.height);
-  ctx.fillStyle = '#fff'; ctx.fillRect(x, 0, 1, view.height);
+  if (x > 0) { ctx.fillStyle = '#fff'; ctx.fillRect(x, 0, 1, view.height); }
+  Areas.overlay();
 }
 
 function setSource(el, w, h) {
@@ -165,6 +198,8 @@ function setSource(el, w, h) {
   view.width = Math.round(w * scale); view.height = Math.round(h * scale);
   ctx.drawImage(el, 0, 0, view.width, view.height);
   source = ctx.getImageData(0, 0, view.width, view.height);
+  graded = null;
+  Areas.reset();
   update();
 }
 
@@ -218,7 +253,7 @@ $('photo').onclick = () => {
   const c = Object.assign(document.createElement('canvas'), { width: photo.w, height: photo.h });
   const g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(photo.el, 0, 0, photo.w, photo.h);
-  const out = applyGrade(g.getImageData(0, 0, photo.w, photo.h));
+  const out = applyGrade(Areas.apply(g.getImageData(0, 0, photo.w, photo.h)));
   finish(out);
   g.putImageData(out, 0, 0);
   c.toBlob(blob => {
@@ -233,6 +268,7 @@ $('split').oninput = () => graded && draw();
 
 if (!window.FILMS) for (const el of [$('film'), $('c_filmMix')]) { el.hidden = true; el.previousElementSibling.hidden = true; }
 
+Areas.init();
 testPicture();
 loadLook();
 </script>
