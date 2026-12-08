@@ -14,7 +14,7 @@
   button { width:100%; margin-top:8px; padding:9px; border:0; border-radius:6px; background:#c8763a; color:#fff; font-weight:600; cursor:pointer; }
   button.alt { background:#333; }
   canvas { max-width:100%; max-height:62vh; }
-  #split { width:min(960px,100%); }
+  #split { flex-shrink:0; margin:6px 0 0; }
   [hidden] { display:none !important; }
   p { color:#888; font-size:12px; }
   #tools, #areaPanel { width:min(960px,100%); }
@@ -268,6 +268,7 @@ $('split').oninput = () => graded && draw();
 
 if (!window.FILMS) for (const el of [$('film'), $('c_filmMix')]) { el.hidden = true; el.previousElementSibling.hidden = true; }
 
+new ResizeObserver(() => $('split').style.width = view.offsetWidth + 16 + 'px').observe(view);
 Areas.init();
 testPicture();
 loadLook();
